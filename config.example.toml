@@ -1,0 +1,65 @@
+# ---------------------------------------------------------------------------
+# wifi_selector configuration (TOML)
+#
+# Every value below has a documented default in wifi_selector/config.py — this
+# file only needs to set what you want to change. Copy it to `config.toml` and
+# run:  python -m wifi_selector.main --config config.toml
+# ---------------------------------------------------------------------------
+
+# The SSID whose access points (BSSIDs) will be evaluated and connected to.
+# REQUIRED. An 802.1X/enterprise SSID must already have a saved Windows profile
+# (the credentials cannot be created by this tool).
+target_ssid = "T-VIT"
+
+# Pin a specific wireless adapter by GUID. Omit to use the first interface.
+# interface_guid = "{c1d2e3f4-5678-90ab-cdef-1234567890ab}"
+
+# --- Signal / hard filtering ----------------------------------------------
+min_rssi_dbm          = -85   # discard any BSSID weaker than this
+rssi_score_floor_dbm  = -90   # RSSI mapped to signal-score 0.0
+rssi_score_ceiling_dbm = -45  # RSSI mapped to signal-score 1.0
+
+# --- Band policy ----------------------------------------------------------
+# Prefer 5/6 GHz only when strong enough: a high-band AP below this RSSI is
+# multiplied by `weak_5ghz_penalty`, letting a solid 2.4 GHz AP win.
+band_5ghz_min_rssi_dbm = -70
+weak_5ghz_penalty      = 0.60
+band_preference        = ["5 GHz", "6 GHz", "2.4 GHz"]
+band_bonus             = 0.03   # per-rank multiplicative tie-breaker bonus
+
+# --- PHY policy -----------------------------------------------------------
+# Minimum PHY generation (0=any, 3=n, 4=ac, 5=ax). Candidates older are dropped.
+min_phy_generation = 0
+# Ordered preference for the PHY sub-score. Names or 802.11 letters accepted.
+preferred_phys = ["802.11ax", "802.11ac", "802.11n", "802.11g", "802.11b"]
+
+# --- Congestion (BSS Load IE) --------------------------------------------
+assumed_max_stations = 40      # station count treated as "fully loaded"
+utilization_full_pct = 100.0   # channel-busy % treated as "fully loaded"
+
+# --- Allow / deny lists ---------------------------------------------------
+# whitelist = ["a4:2b:8c:00:11:22"]   # if set, ONLY these BSSIDs are eligible
+# blacklist = ["a4:2b:8c:99:88:77"]   # these BSSIDs are always excluded
+
+# --- Connection / retry / timing ------------------------------------------
+max_retries             = 3     # verification retries after connecting
+retry_delay_seconds     = 3.0   # delay between verification polls
+scan_timeout_seconds    = 8.0   # max wait for a scan-complete notification
+scan_settle_seconds     = 4.0   # settle time before reading the BSS cache
+connect_timeout_seconds = 12.0  # max wait for association to complete
+reconnect_if_best       = false # reconnect even if already on the best BSSID
+
+# --- Output ---------------------------------------------------------------
+log_level = "INFO"   # DEBUG / INFO / WARNING / ERROR
+log_json  = false    # emit JSON log lines instead of text
+dry_run   = false    # scan/score/rank only; never call WlanConnect
+
+# --- Scoring weights (ratios; normalized internally) ----------------------
+# NOTE: this table header MUST come last — in TOML, every key after a table
+# header belongs to that table, so no top-level keys may follow it.
+[weights]
+signal              = 0.40
+channel_utilization = 0.25
+station_count       = 0.15
+phy                 = 0.15
+max_rate            = 0.05

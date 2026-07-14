@@ -1,0 +1,2 @@
+# Development / test dependencies (runtime needs none — see requirements.txt).
+pytest>=8.0

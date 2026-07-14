@@ -1,0 +1,9 @@
+# wifi_selector runtime dependencies
+# ----------------------------------
+# NONE. The application deliberately depends only on the Python standard
+# library (ctypes, tomllib, dataclasses, enum, logging, argparse) and the
+# Windows-supplied wlanapi.dll. This keeps it auditable and trivial to run on
+# a stock Python 3.12+ install with no network access.
+#
+# Development / test tooling only (install with: pip install -r requirements-dev.txt):
+#   pytest>=8.0
