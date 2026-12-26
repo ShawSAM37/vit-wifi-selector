@@ -12,6 +12,8 @@ Scan → Evaluate → Connect → Verify → Exit
 
 No daemon. No scheduled task. No background process.
 
+> **Download (Windows 10/11):** Grab the standalone `.exe` from [Releases (v1.0)](https://github.com/ShawSAM37/vit-wifi-selector/releases) — no Python required.
+
 > **Validated on the target hardware.** The ctypes layer, scanner, IE parser,
 > scoring engine and decision logic have been run end-to-end against an
 > **Intel Wi-Fi 6 AX200 160MHz** on Windows 11 (see the dry-run output below).
@@ -66,7 +68,7 @@ than pretending it succeeded. The full explanation is in
 ## Install
 
 ```powershell
-git clone <your-fork-url> wifi-best-bssid-selector
+git clone https://github.com/ShawSAM37/vit-wifi-selector.git wifi-best-bssid-selector
 cd wifi-best-bssid-selector
 # optional: pip install -e .        # exposes the `wifi-selector` command
 # dev/test only:
@@ -253,3 +255,5 @@ require an adapter.
 ## License
 
 MIT.
+
+Built by Sameer Shaw — [shawsam37.github.io](https://shawsam37.github.io).

@@ -9,7 +9,7 @@ description = "Connect a Windows host to the best available BSSID of a target SS
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
-authors = [{ name = "wifi_selector contributors" }]
+authors = [{ name = "Sameer Shaw" }]
 keywords = ["windows", "wifi", "wlan", "bssid", "roaming", "wlanapi", "ctypes"]
 classifiers = [
     "Environment :: Console",
